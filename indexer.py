@@ -30,12 +30,14 @@ class Indexer:
             db_path (str): Path to the SQLite database file.
         """
         self.db_path = db_path
+        self.timeout = 20
         self._init_db()
 
     def _init_db(self):
         """Initialize the SQLite database schema if it doesn't exist."""
         try:
-            with sqlite3.connect(self.db_path) as conn:
+            with sqlite3.connect(self.db_path, timeout=self.timeout) as conn:
+                conn.execute("PRAGMA journal_mode=WAL;")
                 cursor = conn.cursor()
                 cursor.execute("""
                     CREATE TABLE IF NOT EXISTS tracks (
@@ -192,14 +194,14 @@ class Indexer:
 
                             if len(batch) >= batch_size:
                                 self._commit_batch(cursor, batch)
+                                conn.commit() # Flush to disk
                                 batch = []
                                 print(f"Indexed {count} files...", end='\r')
 
                 # Commit remaining
                 if batch:
                     self._commit_batch(cursor, batch)
-                
-                conn.commit()
+                    conn.commit()
         except Exception as e:
             logger.error(f"Indexing failed: {e}")
         

@@ -1,0 +1,24 @@
+--------------------------------------------------
+PHASE -1 — SYSTEM & DEPENDENCY VALIDATION
+--------------------------------------------------
+[PASS] Python Version >= 3.10
+[PASS] Package: fastapi
+[PASS] Package: uvicorn
+[PASS] Package: pydantic
+[PASS] Package: sqlite3
+[PASS] Package: mutagen
+[FAIL] Package: librosa
+      Details: Could not find librosa
+[FAIL] Package: numpy
+      Details: Could not find numpy
+[PASS] web/app.py exists
+[FAIL] Table: tracks
+[FAIL] Table: audio_features
+[FAIL] Librosa/Audio Stack
+      Details: No module named 'librosa'
+[PASS] iPod Mount: /run/media/drupadsachania/POTATOPOD
+[PASS] iPod Readable
+[PASS] iPod Writable
+--------------------------------------------------
+VERDICT: FAIL. FIX MISCONFIGURATIONS BEFORE PROCEEDING.
+--------------------------------------------------

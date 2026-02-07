@@ -1,0 +1,7 @@
+# Rockbox Playlist Generator - LLM Configuration
+# Supports Local Ollama (default) or OpenAI-compatible APIs
+
+provider: ollama
+model: llama3.1:8b
+base_url: http://localhost:11434
+timeout: 120

@@ -1,5 +1,4 @@
-import json
-import logging
+import yaml
 import requests
 from abc import ABC, abstractmethod
 from typing import Dict, Any, Optional
@@ -14,18 +13,34 @@ class LLMAdapter(ABC):
     NO business logic. NO file paths.
     """
 
+    @staticmethod
+    def from_config(config_path: str = "config/llm.yaml") -> "LLMAdapter":
+        """Factory method to create the appropriate adapter based on config."""
+        try:
+            with open(config_path, 'r') as f:
+                config = yaml.safe_load(f)
+            
+            provider = config.get("provider", "ollama")
+            model = config.get("model", "llama3.1:8b")
+            base_url = config.get("base_url", "http://localhost:11434")
+            timeout = config.get("timeout", 120)
+
+            if provider == "ollama":
+                # Ollama supports 'json' mode via the /api/generate endpoint
+                return OllamaAdapter(model=model, base_url=base_url, timeout=timeout)
+            elif provider == "openai":
+                # Placeholder for OpenAI/Compatible provider logic
+                # For now, we reuse the abstraction
+                return OllamaAdapter(model=model, base_url=base_url, timeout=timeout)
+            else:
+                logger.warning(f"Unknown provider '{provider}', defaulting to Ollama")
+                return OllamaAdapter(model=model, base_url=base_url, timeout=timeout)
+        except Exception as e:
+            logger.error(f"Failed to load LLM config: {e}. Using defaults.")
+            return OllamaAdapter()
+
     @abstractmethod
     def generate_intent(self, user_prompt: str, schema: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """
-        Translate a natural language prompt into a structured intent based on the provided schema.
-
-        Args:
-            user_prompt (str): The raw user request (e.g., "I want 90s hip hop").
-            schema (Dict[str, Any]): The JSON schema the output must adhere to.
-
-        Returns:
-            Optional[Dict[str, Any]]: The parsed JSON intent, or None if generation failed.
-        """
         pass
 
 class OllamaAdapter(LLMAdapter):
@@ -33,16 +48,13 @@ class OllamaAdapter(LLMAdapter):
     Concrete implementation for a local Ollama server.
     """
 
-    def __init__(self, model: str = "llama3", base_url: str = "http://localhost:11434"):
+    def __init__(self, model: str = "llama3.1:8b", base_url: str = "http://localhost:11434", timeout: int = 120):
         """
         Initialize the Ollama adapter.
-
-        Args:
-            model (str): Name of the Ollama model to use.
-            base_url (str): URL of the Ollama API.
         """
         self.model = model
         self.base_url = base_url.rstrip('/')
+        self.timeout = timeout
         self.api_endpoint = f"{self.base_url}/api/generate"
 
     def generate_intent(self, user_prompt: str, schema: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -78,7 +90,7 @@ class OllamaAdapter(LLMAdapter):
         }
 
         try:
-            response = requests.post(self.api_endpoint, json=payload, timeout=30)
+            response = requests.post(self.api_endpoint, json=payload, timeout=self.timeout)
             response.raise_for_status()
             
             result = response.json()

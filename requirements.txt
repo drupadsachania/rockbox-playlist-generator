@@ -1,2 +1,9 @@
-mutagen
-requests
+fastapi==0.128.4
+librosa==0.11.0
+mutagen==1.47.0
+numpy==2.3.5
+PyYAML==6.0.2
+requests==2.32.5
+requests-file==2.0.0
+requests-ftp==0.3.1
+uvicorn==0.40.0

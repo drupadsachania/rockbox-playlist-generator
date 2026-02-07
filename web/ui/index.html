@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rockbox Playlist Gen</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;600;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="logo">
+                <span class="accent">ROCK</span>BOX
+            </div>
+            <div class="stats-bar" id="stats-container">
+                <div class="stat-item">
+                    <span class="label">Total Tracks</span>
+                    <span class="value" id="stat-total">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Analyzed</span>
+                    <span class="value" id="stat-analyzed">-</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Step 1 & 2: Device & Stats -->
+            <section class="controls tier-1">
+                <div class="card glass">
+                    <h3>iPod Connection</h3>
+                    <div class="input-group">
+                        <input type="text" id="scan-path" placeholder="/path/to/music"
+                            value="/home/drupadsachania/Music">
+                        <button id="btn-scan" class="btn-primary">Connect & Scan</button>
+                    </div>
+                    <div class="action-row">
+                        <button id="btn-analyze" class="btn-secondary">Run Feature Extraction</button>
+                    </div>
+                </div>
+
+                <div class="card glass">
+                    <h3>Status</h3>
+                    <div id="status-display" class="status-idle">System Idle</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="output-log" class="terminal-log">
+                    <p class="system-msg">> System ready. Awaiting user input.</p>
+                </div>
+            </section>
+
+            <!-- Step 3: Generator & Preview -->
+            <section class="generator tier-2">
+                <div class="card glass glow" id="gen-card">
+                    <h3>Create Playlist</h3>
+                    <div class="prompt-group">
+                        <textarea id="prompt-input"
+                            placeholder="e.g. A high energy 90s hip hop mix for working out..."></textarea>
+                        <div class="prompt-meta">
+                            <input type="number" id="seed-input" value="42" placeholder="Seed">
+                            <button id="btn-propose" class="btn-accent">Propose Playlist</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Preview (Initially Hidden) -->
+                <div class="card glass preview-card hidden" id="preview-section">
+                    <div class="preview-header">
+                        <h3>Playlist Preview</h3>
+                        <div id="intent-summary" class="intent-badges"></div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="preview-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Artist</th>
+                                    <th>Year</th>
+                                    <th>BPM</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="approval-actions">
+                        <button id="btn-deny" class="btn-secondary">Deny</button>
+                        <button id="btn-approve" class="btn-primary">Approve & Export</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="modal-success" class="modal hidden">
+        <div class="modal-content glass">
+            <h2>Success!</h2>
+            <p id="export-msg">Playlist exported successfully.</p>
+            <button onclick="closeModal()">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

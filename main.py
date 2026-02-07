@@ -5,7 +5,7 @@ import os
 import sys
 
 from indexer import Indexer
-from intent_schema import SCHEMA_PATH  # We need to make sure schema path is accessible or defined
+from features import FeatureExtractor
 from llm_adapter import OllamaAdapter
 from playlist_engine import PlaylistEngine
 
@@ -36,6 +36,11 @@ def do_scan(args):
 
     indexer = Indexer(db_path=args.db)
     indexer.scan_directory(args.directory)
+
+def do_analyze(args):
+    """Handle the analyze command for feature extraction."""
+    extractor = FeatureExtractor(db_path=args.db)
+    extractor.process_unextracted_tracks(batch_size=args.batch)
 
 def do_generate(args):
     """Handle the generate command."""
@@ -70,8 +75,12 @@ def main():
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     # Scan Command
-    scan_parser = subparsers.add_parser("scan", help="Index a music directory")
+    scan_parser = subparsers.add_parser("scan", help="Index a music directory (Metadata only)")
     scan_parser.add_argument("directory", help="Path to music directory")
+
+    # Analyze Command
+    analyze_parser = subparsers.add_parser("analyze", help="Extract audio features (BPM, Energy, etc.)")
+    analyze_parser.add_argument("--batch", type=int, default=50, help="Number of tracks to process in this batch")
 
     # Generate Command
     gen_parser = subparsers.add_parser("generate", help="Generate a playlist from a prompt")
@@ -85,6 +94,8 @@ def main():
 
     if args.command == "scan":
         do_scan(args)
+    elif args.command == "analyze":
+        do_analyze(args)
     elif args.command == "generate":
         do_generate(args)
 
