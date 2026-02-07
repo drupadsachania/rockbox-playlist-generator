@@ -5,114 +5,124 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rockbox Playlist Gen</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/ui/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;600;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700;900&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
-    <div class="glass-container">
-        <header>
-            <div class="logo">
-                <span class="accent">ROCK</span>BOX
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="logo-area">
+                <h1 class="logo"><span class="accent">ROCK</span>BOX</h1>
+                <p class="subtitle">Playlist Generator v1</p>
             </div>
-            <div class="stats-bar" id="stats-container">
-                <div class="stat-item">
-                    <span class="label">Total Tracks</span>
-                    <span class="value" id="stat-total">-</span>
+            <div class="stats-card" id="stats-container">
+                <div class="stat-group">
+                    <span class="stat-label">Total Tracks</span>
+                    <span class="stat-value" id="stat-total">-</span>
                 </div>
-                <div class="stat-item">
-                    <span class="label">Analyzed</span>
-                    <span class="value" id="stat-analyzed">-</span>
+                <div class="stat-divider"></div>
+                <div class="stat-group">
+                    <span class="stat-label">Analyzed</span>
+                    <span class="stat-value" id="stat-analyzed">-</span>
                 </div>
             </div>
         </header>
 
-        <main>
-            <!-- Step 1 & 2: Device & Stats -->
-            <section class="controls tier-1">
-                <div class="card glass">
-                    <h3>iPod Connection</h3>
-                    <div class="input-group">
-                        <input type="text" id="scan-path" placeholder="/path/to/music"
-                            value="/home/drupadsachania/Music">
-                        <button id="btn-scan" class="btn-primary">Connect & Scan</button>
-                    </div>
-                    <div class="action-row">
-                        <button id="btn-analyze" class="btn-secondary">Run Feature Extraction</button>
-                    </div>
-                </div>
-
-                <div class="card glass">
-                    <h3>Status</h3>
-                    <div id="status-display" class="status-idle">System Idle</div>
-                    <div class="progress-container">
-                        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
-                    </div>
-                </div>
-
-                <div id="output-log" class="terminal-log">
-                    <p class="system-msg">> System ready. Awaiting user input.</p>
-                </div>
-            </section>
-
-            <!-- Step 3: Generator & Preview -->
-            <section class="generator tier-2">
-                <div class="card glass glow" id="gen-card">
-                    <h3>Create Playlist</h3>
-                    <div class="prompt-group">
-                        <textarea id="prompt-input"
-                            placeholder="e.g. A high energy 90s hip hop mix for working out..."></textarea>
-                        <div class="prompt-meta">
-                            <input type="number" id="seed-input" value="42" placeholder="Seed">
-                            <button id="btn-propose" class="btn-accent">Propose Playlist</button>
+        <main class="app-main">
+            <div class="layout-grid">
+                <!-- Left Sidebar: Device & Status -->
+                <aside class="sidebar">
+                    <section class="card connection-card">
+                        <h2 class="section-title">iPod Connection</h2>
+                        <div class="input-stack">
+                            <label for="scan-path">Mount Point</label>
+                            <input type="text" id="scan-path" placeholder="/run/media/user/POD"
+                                value="/home/drupadsachania/Music">
+                            <button id="btn-scan" class="btn-primary">Connect & Scan</button>
                         </div>
-                    </div>
+                        <div class="action-footer">
+                            <button id="btn-analyze" class="btn-secondary">Deep Feature Extraction</button>
+                        </div>
+                    </section>
+
+                    <section class="card status-card">
+                        <h2 class="section-title">System Status</h2>
+                        <div class="status-indicator">
+                            <div id="status-display" class="status-idle">System Idle</div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="output-log" class="terminal-view">
+                            <p class="log-entry system">> System ready.</p>
+                        </div>
+                    </section>
+                </aside>
+
+                <!-- Right Content: Generator & Preview -->
+                <div class="content-area">
+                    <section class="card generator-card" id="gen-card">
+                        <h2 class="section-title">Create Playlist</h2>
+                        <div class="prompt-container">
+                            <label for="prompt-input">What kind of mix do you want?</label>
+                            <textarea id="prompt-input"
+                                placeholder="e.g. A high energy 90s rock mix for working out..."></textarea>
+                            <div class="prompt-controls">
+                                <div class="seed-group">
+                                    <label for="seed-input">Seed</label>
+                                    <input type="number" id="seed-input" value="42">
+                                </div>
+                                <button id="btn-propose" class="btn-accent">Propose Playlist</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Preview Section (Initially Hidden) -->
+                    <section class="card preview-card hidden" id="preview-section">
+                        <div class="card-header-flex">
+                            <h2 class="section-title">Playlist Preview</h2>
+                            <div id="intent-summary" class="badge-row"></div>
+                        </div>
+
+                        <div class="scrollable-table">
+                            <table id="preview-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Artist</th>
+                                        <th>Year</th>
+                                        <th>BPM</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                        <div class="card-actions">
+                            <button id="btn-deny" class="btn-secondary">Deny</button>
+                            <button id="btn-approve" class="btn-primary">Approve & Export to iPod</button>
+                        </div>
+                    </section>
                 </div>
-
-                <!-- Step 4: Preview (Initially Hidden) -->
-                <div class="card glass preview-card hidden" id="preview-section">
-                    <div class="preview-header">
-                        <h3>Playlist Preview</h3>
-                        <div id="intent-summary" class="intent-badges"></div>
-                    </div>
-
-                    <div class="table-container">
-                        <table id="preview-table">
-                            <thead>
-                                <tr>
-                                    <th>Title</th>
-                                    <th>Artist</th>
-                                    <th>Year</th>
-                                    <th>BPM</th>
-                                </tr>
-                            </thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
-
-                    <div class="approval-actions">
-                        <button id="btn-deny" class="btn-secondary">Deny</button>
-                        <button id="btn-approve" class="btn-primary">Approve & Export</button>
-                    </div>
-                </div>
-            </section>
+            </div>
         </main>
     </div>
 
     <!-- Success Modal -->
-    <div id="modal-success" class="modal hidden">
-        <div class="modal-content glass">
-            <h2>Success!</h2>
-            <p id="export-msg">Playlist exported successfully.</p>
-            <button onclick="closeModal()">Dismiss</button>
+    <div id="modal-success" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="success-icon">✓</div>
+            <h3>Export Successful</h3>
+            <p id="export-msg">Your playlist is now ready on the device.</p>
+            <button class="btn-primary" onclick="closeModal()">Back to Dashboard</button>
         </div>
     </div>
 
-    <script src="main.js"></script>
+    <script src="/ui/main.js"></script>
 </body>
 
 </html>

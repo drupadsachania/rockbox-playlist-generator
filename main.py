@@ -42,12 +42,14 @@ def do_analyze(args):
     extractor = FeatureExtractor(db_path=args.db)
     extractor.process_unextracted_tracks(batch_size=args.batch)
 
+def do_enrich(args):
+    """Handle the enrich command for Spotify metadata."""
+    from enrich_metadata import run_enrichment
+    run_enrichment(db_path=args.db, limit=args.limit)
+
 def do_generate(args):
     """Handle the generate command."""
-    # 1. Load Schema
     schema = load_schema(args.schema)
-
-    # 2. Get Intent from LLM
     adapter = OllamaAdapter(model=args.model, base_url=args.url)
     intent = adapter.generate_intent(args.prompt, schema)
 
@@ -56,8 +58,6 @@ def do_generate(args):
         return
 
     logger.info(f"Generated Intent: {json.dumps(intent, indent=2)}")
-
-    # 3. Generate Playlist
     engine = PlaylistEngine(db_path=args.db)
     tracks = engine.generate_playlist(intent, output_path=args.output)
 
@@ -70,7 +70,7 @@ def do_generate(args):
 
 def main():
     parser = argparse.ArgumentParser(description="Rockbox Playlist Generator CLI")
-    parser.add_argument("--db", default=DEFAULT_DB, help="Path to SQLite database")
+    parser.add_argument("--db", default="rockbox_cache.db", help="Path to SQLite database")
     
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -81,6 +81,10 @@ def main():
     # Analyze Command
     analyze_parser = subparsers.add_parser("analyze", help="Extract audio features (BPM, Energy, etc.)")
     analyze_parser.add_argument("--batch", type=int, default=50, help="Number of tracks to process in this batch")
+
+    # Enrich Command
+    enrich_parser = subparsers.add_parser("enrich", help="Enrich metadata via Spotify (Anonymous)")
+    enrich_parser.add_argument("--limit", type=int, default=10, help="Number of tracks to enrich")
 
     # Generate Command
     gen_parser = subparsers.add_parser("generate", help="Generate a playlist from a prompt")
@@ -96,6 +100,8 @@ def main():
         do_scan(args)
     elif args.command == "analyze":
         do_analyze(args)
+    elif args.command == "enrich":
+        do_enrich(args)
     elif args.command == "generate":
         do_generate(args)
 

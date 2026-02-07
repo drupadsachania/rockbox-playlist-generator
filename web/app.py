@@ -191,6 +191,14 @@ async def export(req: ExportRequest):
         logger.error(f"Export failed: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.get("/")
+async def read_index():
+    from fastapi.responses import FileResponse
+    return FileResponse(os.path.join(os.path.dirname(__file__), "ui/index.html"))
+
+# Mount static files (for css, js if separated, or just for the UI folder)
+app.mount("/ui", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "ui")), name="ui")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
