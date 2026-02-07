@@ -1,0 +1,94 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Playlist Intent",
+    "description": "Structured intent extracted from natural language prompts for playlist generation. NO FILE PATHS ALLOWED.",
+    "type": "object",
+    "properties": {
+        "mood": {
+            "type": "string",
+            "description": "The emotional atmosphere of the playlist.",
+            "enum": [
+                "energetic",
+                "chill",
+                "focus",
+                "melancholy",
+                "dark",
+                "euphoric",
+                "aggressive",
+                "neutral"
+            ]
+        },
+        "energy": {
+            "type": "number",
+            "description": "Target energy level from 0.0 (low) to 1.0 (high).",
+            "minimum": 0.0,
+            "maximum": 1.0
+        },
+        "genres": {
+            "type": "array",
+            "description": "List of genres to include or prioritize.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "bpm_range": {
+            "type": "object",
+            "description": "Target beats per minute range.",
+            "properties": {
+                "min": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "max": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "required": [
+                "min",
+                "max"
+            ]
+        },
+        "year_bias": {
+            "type": "string",
+            "description": "Preference for a specific era.",
+            "enum": [
+                "latest",
+                "oldest",
+                "80s",
+                "90s",
+                "00s",
+                "10s",
+                "20s",
+                "any"
+            ]
+        },
+        "duration_minutes": {
+            "type": "integer",
+            "description": "Target total duration of the playlist in minutes.",
+            "default": 60,
+            "minimum": 5,
+            "maximum": 300
+        },
+        "flow": {
+            "type": "string",
+            "description": "How the playlist should transition between tracks.",
+            "enum": [
+                "random",
+                "ramp_up",
+                "ramp_down",
+                "mountain",
+                "consistent"
+            ],
+            "default": "random"
+        },
+        "artist_focus": {
+            "type": "array",
+            "description": "Specific artists to prioritize (avoid strict filtering implies weighting).",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "additionalProperties": false
+}
