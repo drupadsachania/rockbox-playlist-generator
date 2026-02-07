@@ -1,0 +1,16 @@
+Devices:
+('2160aa8c43654652', '/run/media/drupadsachania/POTATOPOD', 10878)
+
+Sample Tracks (with Artist/Album/Title):
+('David Bowie\x00XXXX', 'Heroes / Helden / Héros - EP\x00XX', 'Helden (German Version 1989 Remix)\x00XXXXX', "Music/'Helden' (German Version 1989 Remix) [2002 Remaster][Sound + Vision-2003].m4a")
+('Rodger & Owen\x00XX', 'Vocal FM\x00XXXXXXX', "Don't Wanna Go Home\x00XXXX", "Music/00 - Rodger & Owen - Don't Wanna Go Home.mp3")
+('Steve Miller Band\x00XXXXXX', 'Abracadabra\x00XXXX', 'Abracadabra\x00XXXX', 'Music/001-Steve Miller Band - Abracadabra.mp3')
+('Rudeejay, Da Brozz & Luis Rodriguez\x00XXXX', 'Four by Four - EP\x00XXXXXX', 'Children\x00XXXXXXX', 'Music/001.  Rudeejay & Da Brozz  -  Children (2).mp3')
+('Warren Fahey\x00XXX', "Last Man On Earth (feat. Max'C) - Single\x00XXXXXXX", 'Man of the Earth\x00XXXXXXX', 'Music/001. Mike Candys ft. Max C. - Last Man On Earth (Radio Edit).mp3')
+('Status Quo\x00XXXXX', 'Ten Best\x00XXXXXXX', 'In the Army Now', 'Music/002-Status Quo - In The Army Now.mp3')
+("Shakin' Stevens", "A Rockin' Good Way - Single\x00XXXX", "A Rockin' Good Way\x00XXXXX", "Music/003-Shakin' Stevens - A Rockin' Good Way (To Mess Around...).mp3")
+('Tiziara', 'Save Me - EP\x00XXX', 'Save Me', 'Music/003.  Tiziara  -  Save Me (Mykel Mars Radio Remix) (2).mp3')
+('Smokie\x00X', 'The Best of Smokie\x00XXXXX', 'Needles and Pins\x00XXXXXXX', 'Music/004-Smokie - Needles And Pins.mp3')
+('Creedence Clearwater Revival\x00XXX', 'Willy and the Poor Boys', 'Fortunate Son\x00XX', 'Music/005 - Creedence Clearwater Revival - Fortunate Son.flac')
+
+Total Tracks in Cache: 10878
